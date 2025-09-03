@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Udith Varma's Profile</title>
+    <!-- 
+        This is an internal CSS stylesheet. All the styling for the page
+        is included here to make the file a single, self-contained unit.
+    -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #f7a072;
+            --tertiary-color: #e56b82;
+            --background-start: #ffe0e0;
+            --background-end: #f4e8ff;
+            --card-bg: #fff;
+            --text-color: #333;
+            --light-text-color: #666;
+            --border-color: #eee;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, var(--background-start), var(--background-end));
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            text-shadow: 2px 2px 4px var(--shadow-color);
+        }
+
+        nav {
+            margin-top: 15px;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #fff;
+            background-color: var(--primary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--tertiary-color);
+        }
+        
+        .profile-container {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+        }
+
+        .profile-picture {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--tertiary-color);
+            margin-bottom: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+        }
+
+        .profile-username {
+            font-weight: bold;
+            font-size: 1.8rem;
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        .profile-bio {
+            color: var(--light-text-color);
+            margin: 5px 0 15px;
+            font-style: italic;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 25px;
+            font-weight: bold;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 1rem;
+        }
+
+        .stat-number {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .feed {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .post {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px var(--shadow-color);
+            overflow: hidden;
+            padding: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .post:hover {
+            transform: translateY(-5px);
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .post-header .profile-picture {
+            width: 45px;
+            height: 45px;
+            border: 2px solid var(--primary-color);
+            margin-right: 10px;
+        }
+
+        .post-header .username {
+            font-weight: bold;
+            color: var(--tertiary-color);
+        }
+
+        .post-image {
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .post-actions {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+            font-size: 1.2rem;
+            color: var(--light-text-color);
+        }
+
+        .action-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .action-button:hover {
+            transform: scale(1.1);
+        }
+
+        .like-button { color: var(--tertiary-color); }
+        .comment-button { color: var(--secondary-color); }
+        .share-button { color: var(--primary-color); }
+
+        .like-count {
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-left: 5px;
+            color: var(--tertiary-color);
+        }
+
+        .caption-container {
+            margin-top: 10px;
+        }
+
+        .caption-username {
+            font-weight: bold;
+            color: var(--text-color);
+            margin-right: 5px;
+        }
+
+        .comments-section {
+            margin-top: 15px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 10px;
+        }
+
+        .comment {
+            display: flex;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .comment-username {
+            font-weight: bold;
+            color: var(--tertiary-color);
+            margin-right: 5px;
+        }
+
+        .comment-text {
+            color: var(--light-text-color);
+        }
+
+        .comment-form {
+            display: flex;
+            margin-top: 10px;
+        }
+
+        .comment-input {
+            flex-grow: 1;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            margin-right: 5px;
+            font-family: inherit;
+        }
+
+        .comment-submit {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .comment-submit:hover {
+            background: var(--tertiary-color);
+        }
+
+    </style>
+</head>
+<body>
+
+    <main class="container">
+        
+        <div class="profile-container">
+            <img src="https://placehold.co/200x200/ff6b6b/ffffff?text=U" alt="Profile Picture" class="profile-picture">
+            <h1 class="profile-username">udith varma</h1>
+            <p class="profile-bio">All about adventures! Exploring the world, one photo at a time. 🌍✈️</p>
+            <div class="profile-stats">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span>Posts</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1k</span>
+                    <span>Followers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">250</span>
+                    <span>Following</span>
+                </div>
+            </div>
+        </div>
+
+        <header>
+            <div class="nav-buttons">
+                <a href="#post1" class="nav-link">Post 1</a>
+                <a href="#post2" class="nav-link">Post 2</a>
+                <a href="#post3" class="nav-link">Post 3</a>
+                <a href="#post4" class="nav-link">Post 4</a>
+            </div>
+        </header>
+
+        <section class="feed">
+            
+            <article class="post" id="post1">
+                <div class="post-header">
+                    <img src="https://placehold.co/100x100/ff6b6b/ffffff?text=U" alt="Profile Picture" class="profile-picture">
+                    <span class="username">udith varma</span>
+                </div>
+                <img src="https://placehold.co/600x600/f7a072/ffffff?text=Hiking+Adventure" alt="A photo of a beautiful hiking trail" class="post-image">
+                <div class="post-actions">
+                    <button class="action-button like-button" onclick="alert('You liked this post!')">❤️</button>
+                    <button class="action-button comment-button" onclick="alert('Commenting functionality is coming soon!')">💬</button>
+                    <button class="action-button share-button" onclick="alert('You shared this post!')">↪️</button>
+                    <span class="like-count">48 likes</span>
+                </div>
+                <div class="caption-container">
+                    <span class="caption-username">udith varma</span>
+                    <span class="caption-text">Just finished an incredible hike! The view from the top was totally worth it. 🏞️</span>
+                </div>
+                <div class="comments-section">
+                    <div class="comment">
+                        <span class="comment-username">friend_A</span>
+                        <span class="comment-text">Wow, that looks amazing! I need to go there.</span>
+                    </div>
+                </div>
+                <form class="comment-form" onsubmit="event.preventDefault(); alert('Comment submitted!');">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." required>
+                    <button type="submit" class="comment-submit">Post</button>
+                </form>
+            </article>
+
+            <article class="post" id="post2">
+                <div class="post-header">
+                    <img src="https://placehold.co/100x100/ff6b6b/ffffff?text=U" alt="Profile Picture" class="profile-picture">
+                    <span class="username">udith varma</span>
+                </div>
+                <img src="https://placehold.co/600x600/e56b82/ffffff?text=Desert+Exploration" alt="A photo of a stunning desert landscape" class="post-image">
+                <div class="post-actions">
+                    <button class="action-button like-button" onclick="alert('You liked this post!')">❤️</button>
+                    <button class="action-button comment-button" onclick="alert('Commenting functionality is coming soon!')">💬</button>
+                    <button class="action-button share-button" onclick="alert('You shared this post!')">↪️</button>
+                    <span class="like-count">72 likes</span>
+                </div>
+                <div class="caption-container">
+                    <span class="caption-username">udith varma</span>
+                    <span class="caption-text">Lost in the beauty of the desert. The silence is profound. 🏜️</span>
+                </div>
+                <div class="comments-section">
+                    <div class="comment">
+                        <span class="comment-username">travel_fan</span>
+                        <span class="comment-text">This shot is epic! Which desert is this?</span>
+                    </div>
+                </div>
+                <form class="comment-form" onsubmit="event.preventDefault(); alert('Comment submitted!');">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." required>
+                    <button type="submit" class="comment-submit">Post</button>
+                </form>
+            </article>
+
+            <article class="post" id="post3">
+                <div class="post-header">
+                    <img src="https://placehold.co/100x100/ff6b6b/ffffff?text=U" alt="Profile Picture" class="profile-picture">
+                    <span class="username">udith varma</span>
+                </div>
+                <img src="https://placehold.co/600x600/0000FF/ffffff?text=Mountain+Biking" alt="A person mountain biking on a trail" class="post-image">
+                <div class="post-actions">
+                    <button class="action-button like-button" onclick="alert('You liked this post!')">❤️</button>
+                    <button class="action-button comment-button" onclick="alert('Commenting functionality is coming soon!')">💬</button>
+                    <button class="action-button share-button" onclick="alert('You shared this post!')">↪️</button>
+                    <span class="like-count">112 likes</span>
+                </div>
+                <div class="caption-container">
+                    <span class="caption-username">udith varma</span>
+                    <span class="caption-text">Hitting the trails for some mountain biking. Adrenaline rush! 🚴💨</span>
+                </div>
+                <div class="comments-section">
+                    <div class="comment">
+                        <span class="comment-username">outdoors_pro</span>
+                        <span class="comment-text">Looks like an amazing ride! Stay safe.</span>
+                    </div>
+                </div>
+                <form class="comment-form" onsubmit="event.preventDefault(); alert('Comment submitted!');">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." required>
+                    <button type="submit" class="comment-submit">Post</button>
+                </form>
+            </article>
+
+            <article class="post" id="post4">
+                <div class="post-header">
+                    <img src="https://placehold.co/100x100/ff6b6b/ffffff?text=U" alt="Profile Picture" class="profile-picture">
+                    <span class="username">udith varma</span>
+                </div>
+                <img src="https://placehold.co/600x600/FFFF00/000000?text=Kayaking+on+the+lake" alt="A person kayaking on a calm lake" class="post-image">
+                <div class="post-actions">
+                    <button class="action-button like-button" onclick="alert('You liked this post!')">❤️</button>
+                    <button class="action-button comment-button" onclick="alert('Commenting functionality is coming soon!')">💬</button>
+                    <button class="action-button share-button" onclick="alert('You shared this post!')">↪️</button>
+                    <span class="like-count">91 likes</span>
+                </div>
+                <div class="caption-container">
+                    <span class="caption-username">udith varma</span>
+                    <span class="caption-text">Serenity on the water. A perfect day for kayaking. 🚣‍♀️</span>
+                </div>
+                <div class="comments-section">
+                    <div class="comment">
+                        <span class="comment-username">nature_lover</span>
+                        <span class="comment-text">So peaceful! I'm jealous of that view.</span>
+                    </div>
+                </div>
+                <form class="comment-form" onsubmit="event.preventDefault(); alert('Comment submitted!');">
+                    <input type="text" class="comment-input" placeholder="Add a comment..." required>
+                    <button type="submit" class="comment-submit">Post</button>
+                </form>
+            </article>
+            
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Colorful Profile. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
